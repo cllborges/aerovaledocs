@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #06f9f9;
+  --color-background-light: #f5f8f8;
+  --color-background-dark: #0f2323;
+  --color-surface-dark: #162e2e;
+  --color-terminal-black: #050a0a;
+  --color-glitch-red: #FF0033;
+  
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "Space Grotesk", monospace;
+  --font-pixel: "VT323", monospace;
+  --font-arcade: '"Press Start 2P"', cursive;
+
+  --animate-pulse-fast: pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-blink: blink 1s step-end infinite;
+  --animate-scanline: scanline 8s linear infinite;
+  --animate-marquee: marquee 25s linear infinite;
+  --animate-flicker: flicker 0.15s infinite;
+  --animate-float: float 3s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.95; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@utility text-glow {
+  text-shadow: 0 0 5px rgba(6, 249, 249, 0.5), 0 0 10px rgba(6, 249, 249, 0.3);
+}
+
+@utility text-glow-strong {
+  text-shadow: 0 0 10px rgba(6, 249, 249, 0.8), 0 0 20px rgba(6, 249, 249, 0.5), 0 0 30px rgba(6, 249, 249, 0.3);
+}
+
+@utility box-glow {
+  box-shadow: 0 0 8px rgba(6, 249, 249, 0.2), inset 0 0 8px rgba(6, 249, 249, 0.1);
+}
+
+@utility pixelated {
+  image-rendering: pixelated;
+}
